@@ -31,23 +31,36 @@ h2 {
 }
 
 /* ==== Dé ==== */
-#dice-result {
-    font-size: 80px;
-    font-weight: bold;
-    color: #673ab7;
-    border: 5px solid #673ab7;
-    border-radius: 20px;
+#dice {
     width: 120px;
     height: 120px;
-    line-height: 120px;
     margin: 20px auto;
-    background: linear-gradient(145deg, #d1c4e9, #b39ddb);
+    background: linear-gradient(145deg, #fff, #ccc);
+    border-radius: 20px;
     box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+    position: relative;
     perspective: 600px;
-    transition: transform 0.8s ease-out;
 }
 
-/* Animation rotation 3D */
+.dot {
+    width: 20px;
+    height: 20px;
+    background-color: #333;
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0;
+}
+
+/* Position des points */
+.dot1 { top: 10%; left: 10%; }
+.dot2 { top: 10%; left: 50%; transform: translateX(-50%); }
+.dot3 { top: 10%; right: 10%; }
+.dot4 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.dot5 { bottom: 10%; left: 10%; }
+.dot6 { bottom: 10%; left: 50%; transform: translateX(-50%); }
+.dot7 { bottom: 10%; right: 10%; }
+
+/* Animation rotation */
 @keyframes dice-roll {
     0%   { transform: rotateX(0) rotateY(0); }
     25%  { transform: rotateX(720deg) rotateY(360deg); }
@@ -56,7 +69,7 @@ h2 {
     100% { transform: rotateX(1800deg) rotateY(1440deg); }
 }
 
-#dice-result.roll-animation {
+#dice.roll-animation {
     animation: dice-roll 0.8s ease-out;
 }
 

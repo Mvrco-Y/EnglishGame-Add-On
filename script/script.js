@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const diceResultElement = document.getElementById('dice-result');
+    const dice = document.getElementById('dice');
     const rollButton = document.getElementById('roll-button');
     const questionCodeInput = document.getElementById('question-code');
     const lookupButton = document.getElementById('lookup-button');
@@ -7,14 +7,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- LOGIQUE DU DÉ NUMÉRIQUE ---
     rollButton.addEventListener('click', () => {
-        // Ajouter l'animation
-        diceResultElement.classList.add('roll-animation');
+        dice.classList.add('roll-animation');
 
-        // Calculer le résultat final après l'animation
         setTimeout(() => {
             const result = Math.floor(Math.random() * 6) + 1;
-            diceResultElement.textContent = result;
-            diceResultElement.classList.remove('roll-animation');
+
+            // Masquer tous les points
+            document.querySelectorAll('#dice .dot').forEach(dot => dot.style.opacity = 0);
+
+            // Afficher les points selon le résultat
+            switch(result) {
+                case 1: document.querySelector('.dot4').style.opacity = 1; break;
+                case 2: document.querySelector('.dot1').style.opacity = 1;
+                        document.querySelector('.dot7').style.opacity = 1; break;
+                case 3: document.querySelector('.dot1').style.opacity = 1;
+                        document.querySelector('.dot4').style.opacity = 1;
+                        document.querySelector('.dot7').style.opacity = 1; break;
+                case 4: document.querySelector('.dot1').style.opacity = 1;
+                        document.querySelector('.dot3').style.opacity = 1;
+                        document.querySelector('.dot5').style.opacity = 1;
+                        document.querySelector('.dot7').style.opacity = 1; break;
+                case 5: document.querySelector('.dot1').style.opacity = 1;
+                        document.querySelector('.dot3').style.opacity = 1;
+                        document.querySelector('.dot4').style.opacity = 1;
+                        document.querySelector('.dot5').style.opacity = 1;
+                        document.querySelector('.dot7').style.opacity = 1; break;
+                case 6: document.querySelector('.dot1').style.opacity = 1;
+                        document.querySelector('.dot2').style.opacity = 1;
+                        document.querySelector('.dot3').style.opacity = 1;
+                        document.querySelector('.dot5').style.opacity = 1;
+                        document.querySelector('.dot6').style.opacity = 1;
+                        document.querySelector('.dot7').style.opacity = 1; break;
+            }
+
+            dice.classList.remove('roll-animation');
         }, 800);
     });
 
