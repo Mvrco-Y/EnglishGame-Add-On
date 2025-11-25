@@ -1,239 +1,140 @@
-:root {
-    --main-color: #f0c000; /* Jaune/Or pour le contraste */
-    --accent-color: #e74c3c; /* Rouge pour les points du dé */
-    --background-start: #3498db; /* Bleu clair */
-    --background-end: #2c3e50; /* Bleu foncé */
-    --dice-color: #333333; /* NOIR MAT pour le dé */
-    --dot-color: #e74c3c; /* Rouge des points */
-    --dot-shadow-color: rgba(255, 255, 255, 0.4); /* Lumière sur les points */
-}
-
-/* --- Styles Généraux (inchangés) --- */
+/* ------- GLOBAL ------- */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: white;
     margin: 0;
     padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #181818, #2a2a72, #009ffd);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    color: white;
     text-align: center;
-    background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
-    min-height: 100vh;
 }
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 header {
-    background: rgba(0, 0, 0, 0.2);
-    padding: 20px 0;
-    margin-bottom: 20px;
-}
-header h1 {
-    margin: 0;
-    font-size: 2em;
-    color: var(--main-color);
-}
-.logo { font-size: 1.5em; font-weight: bold; margin-bottom: 5px; }
-.container { padding: 20px; max-width: 800px; margin: 0 auto; }
-h2 { color: var(--main-color); margin-top: 30px; }
-
-/* --- Section Vidéo (inchangée) --- */
-.video-wrapper {
+    padding: 20px;
+    font-size: 26px;
+    font-weight: bold;
     position: relative;
-    padding-bottom: 56.25%; 
-    height: 0;
-    overflow: hidden;
-    max-width: 100%;
-    background: black;
-    margin: 20px 0;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
-.video-wrapper iframe {
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    opacity: .7;
+}
+
+/* ------- HELP ICON (point d'interrogation) ------- */
+.help-icon {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-hr {
-    border: 0;
-    height: 1px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
-    margin: 50px 0;
-}
-
-/* --- SECTION DÉ 3D NOIR AMÉLIORÉE --- */
-
-.dice-scene {
-    perspective: 500px; 
-    width: 200px; 
-    height: 200px;
-    margin: 40px auto 10px;
+    top: 15px;
+    right: 20px;
+    background: white;
+    color: black;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+/* ------- CTA LINK ------- */
+.cta-link {
+    margin-top: 25px;
+    display: inline-block;
+    background: #ffd23f;
+    color: black;
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ------- DICE PAGE ------- */
+.dice-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+
+/* Container 3D */
 .dice-container {
+    perspective: 900px;
     width: 200px;
     height: 200px;
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateX(-20deg) rotateY(30deg) translateZ(0px); 
-    transition: transform 1s ease-out; 
 }
 
-/* Style commun à toutes les faces */
-.dice-face {
+/* Le dé */
+.dice {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease-out;
+}
+
+/* Faces du dé */
+.face {
     position: absolute;
     width: 200px;
     height: 200px;
-    line-height: 200px;
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Bordure très fine et claire sur fond noir */
+    background: white;
     border-radius: 15px;
-    background-color: var(--dice-color);
-    /* OMBRAGE TEXTURÉ pour simuler une surface légèrement rugueuse/mat */
-    box-shadow: 
-        inset 0 0 15px rgba(0, 0, 0, 0.9), /* Ombre interne très foncée */
-        0 10px 20px rgba(0, 0, 0, 0.7); /* Ombre externe très noire */
-
-    display: flex; 
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-content: space-around;
-    
-    /* OPACITÉ : Les faces adjacentes sont très sombres/contrastées */
-    opacity: 0.5; 
-    transition: opacity 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
 }
 
-/* CONTRASTE : La face affichée est en pleine opacité (mise en évidence) */
-.dice-face.active-face { 
-    opacity: 1; 
-    /* Légère illumination de la face active */
-    box-shadow: 
-        inset 0 0 15px rgba(0, 0, 0, 0.9),
-        0 0 15px rgba(255, 255, 255, 0.1), /* Léger halo blanc */
-        0 4px 8px rgba(0, 0, 0, 0.4); 
+/* Points du dé */
+.dot {
+    width: 22px;
+    height: 22px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
 }
 
-/* Positionnement des faces 3D */
-.front { transform: rotateY(0deg) translateZ(100px); }
+/* Positions */
+.top-left { top: 40px; left: 40px; }
+.top-right { top: 40px; right: 40px; }
+.bottom-left { bottom: 40px; left: 40px; }
+.bottom-right { bottom: 40px; right: 40px; }
+.middle-left { top: 50%; left: 40px; transform: translateY(-50%); }
+.middle-right { top: 50%; right: 40px; transform: translateY(-50%); }
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* Positions 3D */
+.front { transform: translateZ(100px); }
 .back { transform: rotateY(180deg) translateZ(100px); }
 .right { transform: rotateY(90deg) translateZ(100px); }
-.left { transform: rotateY(-90deg) translateZ(100px); }
-.top { transform: rotateX(90deg) translateZ(100px); }
-.bottom { transform: rotateX(-90deg) translateZ(100px); }
+.left  { transform: rotateY(-90deg) translateZ(100px); }
+.top   { transform: rotateX(90deg) translateZ(100px); }
+.bottom{ transform: rotateX(-90deg) translateZ(100px); }
 
-/* Style des points du dé (Rouge sur Noir) */
-.dot {
-    width: 40px; 
-    height: 40px;
-    background-color: var(--dot-color); 
-    border-radius: 50%;
-    /* Ombrage pour un effet de "bouton" en relief */
-    box-shadow: 
-        inset 0 4px 6px rgba(0, 0, 0, 0.8), /* Ombre interne foncée */
-        inset 0 -1px 2px var(--dot-shadow-color), /* Lumière interne */
-        0 2px 4px rgba(0, 0, 0, 0.5); /* Ombre externe */
-    position: absolute; 
-    margin: 0;
+/* Résultat */
+.dice-result {
+    margin-top: 20px;
+    font-size: 28px;
 }
 
-/* Positions spécifiques des points (inchangées) */
-.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.top-left { top: 20px; left: 20px; }
-.top-right { top: 20px; right: 20px; }
-.bottom-left { bottom: 20px; left: 20px; }
-.bottom-right { bottom: 20px; right: 20px; }
-.middle-left { top: 50%; left: 20px; transform: translateY(-50%); }
-.middle-right { top: 50%; right: 20px; transform: translateY(-50%); }
-
-
-/* Ombre physique sous le dé (inchangée) */
-.dice-shadow {
-    width: 180px; 
-    height: 18px; 
-    background: rgba(0, 0, 0, 0.8); /* Ombre plus foncée car le fond est déjà sombre */
-    margin: 0 auto;
-    border-radius: 50%;
-    filter: blur(10px); 
-    margin-top: -10px; 
-    transition: all 0.5s; 
-    position: relative;
-    z-index: -1; 
-}
-
-/* Animation de Lancer 3D (inchangée) */
-@keyframes roll-spin {
-    0% { transform: rotateX(-20deg) rotateY(30deg) translateZ(0px); }
-    100% { transform: rotateX(720deg) rotateY(720deg) translateZ(0px); } 
-}
-.is-rolling {
-    animation: roll-spin 0.5s linear infinite; 
-}
-
-/* Bouton et Footer (inchangés) */
+/* Bouton */
 #roll-button {
-    background-color: var(--main-color);
-    color: var(--background-end);
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: #f4f4f4;
     border: none;
-    padding: 15px 30px;
+    border-radius: 12px;
     font-size: 20px;
-    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s;
-    margin: 30px 0 50px;
-    font-weight: bold;
-    width: 80%; 
-    max-width: 300px;
-}
-#roll-button:hover { background-color: #ffda6a; }
-#roll-button:disabled { opacity: 0.6; cursor: not-allowed; }
-footer {
-    background: rgba(0, 0, 0, 0.2);
-    color: #ccc;
-    padding: 15px 0;
-    font-size: 0.9em;
 }
 
-/* ========================================================= */
-/* --- MEDIA QUERIES (Optimisation Téléphone Mobile) --- */
-/* (Réduit les tailles à 150px et ajuste les marges) */
-/* ========================================================= */
-@media (max-width: 600px) {
-    header h1 { font-size: 1.5em; }
-    .container { padding: 10px; }
-    h2 { font-size: 1.4em; }
-
-    .dice-scene, .dice-container, .dice-face {
-        width: 150px; 
-        height: 150px;
-    }
-    .dice-container { margin: 30px auto 10px; }
-    .dice-face { border-radius: 12px; }
-
-    .front { transform: rotateY(0deg) translateZ(75px); }
-    .back { transform: rotateY(180deg) translateZ(75px); }
-    .right { transform: rotateY(90deg) translateZ(75px); }
-    .left { transform: rotateY(-90deg) translateZ(75px); }
-    .top { transform: rotateX(90deg) translateZ(75px); }
-    .bottom { transform: rotateX(-90deg) translateZ(75px); }
-
-    .dot {
-        width: 30px;
-        height: 30px;
-        box-shadow: 
-            inset 0 3px 5px rgba(0, 0, 0, 0.8), 
-            inset 0 -1px 1px var(--dot-shadow-color),
-            0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-    .top-left { top: 15px; left: 15px; }
-    .top-right { top: 15px; right: 15px; }
-    .bottom-left { bottom: 15px; left: 15px; }
-    .bottom-right { bottom: 15px; right: 15px; }
-    .middle-left { top: 50%; left: 15px; transform: translateY(-50%); }
-    .middle-right { top: 50%; right: 15px; transform: translateY(-50%); }
-
-    .dice-shadow {
-        width: 140px;
-        height: 15px;
-        filter: blur(8px);
-        margin-top: -7px;
-    }
-    
-    #roll-button { padding: 12px 25px; font-size: 18px; width: 90%; }
-    footer p { font-size: 0.8em; }
-}

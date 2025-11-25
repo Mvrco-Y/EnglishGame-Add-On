@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const diceContainer = document.querySelector('.dice-container');
+    const diceElement = document.querySelector('.dice');
     const rollButton = document.getElementById('roll-button');
+    const resultOutput = document.getElementById('dice-value');
 
-    // Mapping des faces 3D selon le design
+    // Mapping des faces
     const faces = {
         1: document.querySelector('.front'),
         6: document.querySelector('.back'),
@@ -13,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
         2: document.querySelector('.bottom')
     };
 
-    // Layout des points
     const dotLayout = {
         1: ['center'],
         2: ['top-left', 'bottom-right'],
@@ -23,58 +23,40 @@ document.addEventListener('DOMContentLoaded', () => {
         6: ['top-left', 'top-right', 'middle-left', 'middle-right', 'bottom-left', 'bottom-right']
     };
 
-    // Fonction qui crée les points dynamiquement
     function applyDots() {
         for (let value = 1; value <= 6; value++) {
             const face = faces[value];
-            face.innerHTML = ""; // reset
-
-            dotLayout[value].forEach(position => {
+            face.innerHTML = "";
+            dotLayout[value].forEach(pos => {
                 const dot = document.createElement("div");
-                dot.classList.add("dot", position);
+                dot.className = "dot " + pos;
                 face.appendChild(dot);
             });
         }
     }
-
     applyDots();
 
-    // ROTATIONS exactes qui font apparaître chaque face devant
+    // Rotations exactes
     const rotations = {
         1: "rotateX(0deg) rotateY(0deg)",
-        2: "rotateX(90deg) rotateY(0deg)",
-        3: "rotateX(0deg) rotateY(-90deg)",
-        4: "rotateX(0deg) rotateY(90deg)",
-        5: "rotateX(-90deg) rotateY(0deg)",
-        6: "rotateX(180deg) rotateY(0deg)"
+        2: "rotateX(90deg)",
+        3: "rotateY(-90deg)",
+        4: "rotateY(90deg)",
+        5: "rotateX(-90deg)",
+        6: "rotateX(180deg)"
     };
 
     function rollDice() {
-        rollButton.disabled = true;
-
-        // active l'animation de rotation aléatoire
-        diceContainer.classList.add('is-rolling');
-
-        // génère un résultat après un court délai
         const result = Math.floor(Math.random() * 6) + 1;
 
+        // petite rotation aléatoire avant la vraie
+        diceElement.style.transform =
+            `rotateX(${Math.random()*360}deg) rotateY(${Math.random()*360}deg)`;
+
         setTimeout(() => {
-
-            // stop animation
-            diceContainer.classList.remove('is-rolling');
-
-            // rotation exacte vers la bonne face
-            diceContainer.style.transform =
-                `${rotations[result]} translateZ(0px)`;
-
-            // mise en valeur de la face qui apparaît
-            document.querySelectorAll('.dice-face')
-                .forEach(f => f.classList.remove('active-face'));
-            faces[result].classList.add('active-face');
-
-            rollButton.disabled = false;
-
-        }, 800);
+            diceElement.style.transform = rotations[result];
+            resultOutput.textContent = result;
+        }, 500);
     }
 
     rollButton.addEventListener('click', rollDice);

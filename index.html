@@ -2,55 +2,44 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add-On Numérique - [Nom de Votre Jeu]</title>
+    <title>Jeu – Dé numérique</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script defer src="script/script.js"></script>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">[Logo ou Symbole]</div>
-        <h1>[Nom de Votre Jeu]</h1>
-    </header>
+<header>
+    <h1><img src="logo.png" class="logo"> Nom du Jeu</h1>
+    <a href="rules.html" class="help-icon">?</a>
+</header>
 
-    <div class="container">
+<main class="dice-page">
 
-        <section id="explanation-video">
-            <h2>Règles et Explication du Jeu</h2>
-            <div class="video-wrapper">
-                <iframe 
-                    width="100%" 
-                    height="315" 
-                    src="https://www.youtube.com/embed/[YOUTUBE_ID_EXPLICATION]" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </section>
-
-        <hr>
-
-        <section id="dice-section">
-            <h2>Lancez le Dé !</h2>
-            
-            <div class="dice-scene">
-                <div class="dice-container">
-                    <div class="dice-face front"></div>  <div class="dice-face back"></div>   <div class="dice-face right"></div>  <div class="dice-face left"></div>   <div class="dice-face top"></div>    <div class="dice-face bottom"></div> </div>
-            </div>
-            
-            <div class="dice-shadow"></div>
-
-            <button id="roll-button">Lancer le Dé !</button>
-        </section>
-
+    <div class="dice-container">
+        <div class="dice">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
     </div>
 
-    <footer>
-        <p>&copy; 2025 [Votre Nom/Société]. Tous droits réservés.</p>
-        <p>Utilisez ce dé pour avancer sur le plateau.</p>
-    </footer>
+    <div class="dice-result">
+        Résultat : <span id="dice-value">–</span>
+    </div>
 
-    <script src="script/script.js"></script>
+    <button id="roll-button">Lancer le dé</button>
+
+    <a href="rules.html" class="cta-link">📘 Voir les règles et la vidéo</a>
+
+</main>
+
+<footer>
+    © 2025 – Votre équipe
+</footer>
+
 </body>
 </html>
