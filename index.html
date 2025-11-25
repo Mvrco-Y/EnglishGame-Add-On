@@ -3,55 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add-On Numérique - Votre Jeu</title>
+    <title>Add-On Numérique - [Nom de Votre Jeu]</title>
     <link rel="stylesheet" href="styles/style.css">
-    <script defer src="script/script.js"></script>
 </head>
 <body>
 
     <header>
-        <h1>🎲 Add-On Numérique de [Nom de Votre Jeu]</h1>
+        <div class="logo">[Logo ou Symbole]</div>
+        <h1>[Nom de Votre Jeu]</h1>
     </header>
 
     <div class="container">
 
-        <!-- Section Dé -->
-        <section id="dice-section">
-            <h2>Lancer le Dé</h2>
-            <div id="dice">
-                <div class="dot dot1"></div>
-                <div class="dot dot2"></div>
-                <div class="dot dot3"></div>
-                <div class="dot dot4"></div>
-                <div class="dot dot5"></div>
-                <div class="dot dot6"></div>
-                <div class="dot dot7"></div>
+        <section id="explanation-video">
+            <h2>Règles et Explication du Jeu</h2>
+            <div class="video-wrapper">
+                <iframe 
+                    width="100%" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/[YOUTUBE_ID_EXPLICATION]" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
             </div>
+        </section>
+
+        <hr>
+
+        <section id="dice-section">
+            <h2>Lancez le Dé !</h2>
+            
+            <div class="dice-scene">
+                <div class="dice-container">
+                    <div class="dice-face front"></div>  <div class="dice-face back"></div>   <div class="dice-face right"></div>  <div class="dice-face left"></div>   <div class="dice-face top"></div>    <div class="dice-face bottom"></div> </div>
+            </div>
+            
+            <div class="dice-shadow"></div>
+
             <button id="roll-button">Lancer le Dé !</button>
-        </section>
-
-        <hr>
-
-        <!-- Section Vidéo -->
-        <section id="video-section">
-            <h2>Accès aux Vidéos de Questions</h2>
-            <p>Entrez le code ou le numéro indiqué sur votre carte de question pour voir la vidéo associée.</p>
-            <input type="text" id="question-code" placeholder="Ex: Q5, A12, etc.">
-            <button id="lookup-button">Afficher la Vidéo</button>
-
-            <div id="video-display"></div>
-        </section>
-
-        <hr>
-
-        <!-- Section QR Code -->
-        <section id="qr-section">
-            <h2>Accès rapide via QR Code</h2>
-            <p>Scannez le QR code pour accéder au site sur votre mobile :</p>
-            <img src="qr-code.png" alt="QR Code vers le jeu" id="qr-code">
         </section>
 
     </div>
 
+    <footer>
+        <p>&copy; 2025 [Votre Nom/Société]. Tous droits réservés.</p>
+        <p>Utilisez ce dé pour avancer sur le plateau.</p>
+    </footer>
+
+    <script src="script/script.js"></script>
 </body>
 </html>

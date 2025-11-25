@@ -1,136 +1,239 @@
-/* ==== Style Global ==== */
+:root {
+    --main-color: #f0c000; /* Jaune/Or pour le contraste */
+    --accent-color: #e74c3c; /* Rouge pour les points du dé */
+    --background-start: #3498db; /* Bleu clair */
+    --background-end: #2c3e50; /* Bleu foncé */
+    --dice-color: #333333; /* NOIR MAT pour le dé */
+    --dot-color: #e74c3c; /* Rouge des points */
+    --dot-shadow-color: rgba(255, 255, 255, 0.4); /* Lumière sur les points */
+}
+
+/* --- Styles Généraux (inchangés) --- */
 body {
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(to bottom right, #e0f7fa, #f3e5f5);
-    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
     margin: 0;
     padding: 0;
     text-align: center;
+    background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+    min-height: 100vh;
 }
-
-.container {
-    padding: 20px;
-    max-width: 700px;
-    margin: 0 auto;
-    background-color: rgba(255, 255, 255, 0.95);
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
 header {
-    background-color: #7e57c2;
-    color: white;
+    background: rgba(0, 0, 0, 0.2);
     padding: 20px 0;
-    margin-bottom: 30px;
-    border-radius: 0 0 20px 20px;
+    margin-bottom: 20px;
 }
-
-h2 {
-    color: #5e35b1;
-    margin-bottom: 15px;
+header h1 {
+    margin: 0;
+    font-size: 2em;
+    color: var(--main-color);
 }
+.logo { font-size: 1.5em; font-weight: bold; margin-bottom: 5px; }
+.container { padding: 20px; max-width: 800px; margin: 0 auto; }
+h2 { color: var(--main-color); margin-top: 30px; }
 
-/* ==== Dé ==== */
-#dice {
-    width: 120px;
-    height: 120px;
-    margin: 20px auto;
-    background: linear-gradient(145deg, #fff, #ccc);
-    border-radius: 20px;
-    box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+/* --- Section Vidéo (inchangée) --- */
+.video-wrapper {
     position: relative;
-    perspective: 600px;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: black;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
-
-.dot {
-    width: 20px;
-    height: 20px;
-    background-color: #333;
-    border-radius: 50%;
+.video-wrapper iframe {
     position: absolute;
-    opacity: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
-
-/* Position des points */
-.dot1 { top: 10%; left: 10%; }
-.dot2 { top: 10%; left: 50%; transform: translateX(-50%); }
-.dot3 { top: 10%; right: 10%; }
-.dot4 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.dot5 { bottom: 10%; left: 10%; }
-.dot6 { bottom: 10%; left: 50%; transform: translateX(-50%); }
-.dot7 { bottom: 10%; right: 10%; }
-
-/* Animation rotation */
-@keyframes dice-roll {
-    0%   { transform: rotateX(0) rotateY(0); }
-    25%  { transform: rotateX(720deg) rotateY(360deg); }
-    50%  { transform: rotateX(1080deg) rotateY(720deg); }
-    75%  { transform: rotateX(1440deg) rotateY(1080deg); }
-    100% { transform: rotateX(1800deg) rotateY(1440deg); }
-}
-
-#dice.roll-animation {
-    animation: dice-roll 0.8s ease-out;
-}
-
-/* ==== Boutons ==== */
-button {
-    background-color: #7e57c2;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    font-size: 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin: 10px 0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-button:hover {
-    background-color: #5e35b1;
-    transform: translateY(-2px);
-}
-
-/* ==== Inputs ==== */
-input[type="text"] {
-    padding: 10px;
-    margin: 10px 0;
-    width: 80%;
-    max-width: 300px;
-    border: 2px solid #7e57c2;
-    border-radius: 8px;
-    font-size: 16px;
-    outline: none;
-}
-
-input[type="text"]:focus {
-    border-color: #5e35b1;
-    box-shadow: 0 0 8px rgba(94, 53, 177, 0.3);
-}
-
-/* ==== Vidéo ==== */
-#video-display {
-    margin-top: 20px;
-    padding: 10px;
-    border-radius: 10px;
-    background-color: #f3e5f5;
-    min-height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* ==== QR Code ==== */
-#qr-code {
-    width: 150px;
-    margin-top: 10px;
-}
-
-/* ==== Séparateur ==== */
 hr {
     border: 0;
     height: 1px;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(94, 53, 177, 0.4), rgba(0, 0, 0, 0));
-    margin: 40px 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+    margin: 50px 0;
+}
+
+/* --- SECTION DÉ 3D NOIR AMÉLIORÉE --- */
+
+.dice-scene {
+    perspective: 500px; 
+    width: 200px; 
+    height: 200px;
+    margin: 40px auto 10px;
+}
+
+.dice-container {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(30deg) translateZ(0px); 
+    transition: transform 1s ease-out; 
+}
+
+/* Style commun à toutes les faces */
+.dice-face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    line-height: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Bordure très fine et claire sur fond noir */
+    border-radius: 15px;
+    background-color: var(--dice-color);
+    /* OMBRAGE TEXTURÉ pour simuler une surface légèrement rugueuse/mat */
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.9), /* Ombre interne très foncée */
+        0 10px 20px rgba(0, 0, 0, 0.7); /* Ombre externe très noire */
+
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+    
+    /* OPACITÉ : Les faces adjacentes sont très sombres/contrastées */
+    opacity: 0.5; 
+    transition: opacity 0.5s;
+}
+
+/* CONTRASTE : La face affichée est en pleine opacité (mise en évidence) */
+.dice-face.active-face { 
+    opacity: 1; 
+    /* Légère illumination de la face active */
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.9),
+        0 0 15px rgba(255, 255, 255, 0.1), /* Léger halo blanc */
+        0 4px 8px rgba(0, 0, 0, 0.4); 
+}
+
+/* Positionnement des faces 3D */
+.front { transform: rotateY(0deg) translateZ(100px); }
+.back { transform: rotateY(180deg) translateZ(100px); }
+.right { transform: rotateY(90deg) translateZ(100px); }
+.left { transform: rotateY(-90deg) translateZ(100px); }
+.top { transform: rotateX(90deg) translateZ(100px); }
+.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+/* Style des points du dé (Rouge sur Noir) */
+.dot {
+    width: 40px; 
+    height: 40px;
+    background-color: var(--dot-color); 
+    border-radius: 50%;
+    /* Ombrage pour un effet de "bouton" en relief */
+    box-shadow: 
+        inset 0 4px 6px rgba(0, 0, 0, 0.8), /* Ombre interne foncée */
+        inset 0 -1px 2px var(--dot-shadow-color), /* Lumière interne */
+        0 2px 4px rgba(0, 0, 0, 0.5); /* Ombre externe */
+    position: absolute; 
+    margin: 0;
+}
+
+/* Positions spécifiques des points (inchangées) */
+.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; }
+.bottom-left { bottom: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; }
+.middle-left { top: 50%; left: 20px; transform: translateY(-50%); }
+.middle-right { top: 50%; right: 20px; transform: translateY(-50%); }
+
+
+/* Ombre physique sous le dé (inchangée) */
+.dice-shadow {
+    width: 180px; 
+    height: 18px; 
+    background: rgba(0, 0, 0, 0.8); /* Ombre plus foncée car le fond est déjà sombre */
+    margin: 0 auto;
+    border-radius: 50%;
+    filter: blur(10px); 
+    margin-top: -10px; 
+    transition: all 0.5s; 
+    position: relative;
+    z-index: -1; 
+}
+
+/* Animation de Lancer 3D (inchangée) */
+@keyframes roll-spin {
+    0% { transform: rotateX(-20deg) rotateY(30deg) translateZ(0px); }
+    100% { transform: rotateX(720deg) rotateY(720deg) translateZ(0px); } 
+}
+.is-rolling {
+    animation: roll-spin 0.5s linear infinite; 
+}
+
+/* Bouton et Footer (inchangés) */
+#roll-button {
+    background-color: var(--main-color);
+    color: var(--background-end);
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 30px 0 50px;
+    font-weight: bold;
+    width: 80%; 
+    max-width: 300px;
+}
+#roll-button:hover { background-color: #ffda6a; }
+#roll-button:disabled { opacity: 0.6; cursor: not-allowed; }
+footer {
+    background: rgba(0, 0, 0, 0.2);
+    color: #ccc;
+    padding: 15px 0;
+    font-size: 0.9em;
+}
+
+/* ========================================================= */
+/* --- MEDIA QUERIES (Optimisation Téléphone Mobile) --- */
+/* (Réduit les tailles à 150px et ajuste les marges) */
+/* ========================================================= */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.5em; }
+    .container { padding: 10px; }
+    h2 { font-size: 1.4em; }
+
+    .dice-scene, .dice-container, .dice-face {
+        width: 150px; 
+        height: 150px;
+    }
+    .dice-container { margin: 30px auto 10px; }
+    .dice-face { border-radius: 12px; }
+
+    .front { transform: rotateY(0deg) translateZ(75px); }
+    .back { transform: rotateY(180deg) translateZ(75px); }
+    .right { transform: rotateY(90deg) translateZ(75px); }
+    .left { transform: rotateY(-90deg) translateZ(75px); }
+    .top { transform: rotateX(90deg) translateZ(75px); }
+    .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+    .dot {
+        width: 30px;
+        height: 30px;
+        box-shadow: 
+            inset 0 3px 5px rgba(0, 0, 0, 0.8), 
+            inset 0 -1px 1px var(--dot-shadow-color),
+            0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    .top-left { top: 15px; left: 15px; }
+    .top-right { top: 15px; right: 15px; }
+    .bottom-left { bottom: 15px; left: 15px; }
+    .bottom-right { bottom: 15px; right: 15px; }
+    .middle-left { top: 50%; left: 15px; transform: translateY(-50%); }
+    .middle-right { top: 50%; right: 15px; transform: translateY(-50%); }
+
+    .dice-shadow {
+        width: 140px;
+        height: 15px;
+        filter: blur(8px);
+        margin-top: -7px;
+    }
+    
+    #roll-button { padding: 12px 25px; font-size: 18px; width: 90%; }
+    footer p { font-size: 0.8em; }
 }
