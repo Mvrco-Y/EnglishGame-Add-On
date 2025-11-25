@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add-On Numérique - Votre Jeu</title>
+    <script src="script/script.js"></script>
+    <link rel="stylesheet" href="styles/style.css"> </head>
+<body>
+
+    <header>
+        <h1>🎲 Add-On Numérique de [Nom de Votre Jeu]</h1>
+    </header>
+
+    <div class="container">
+
+        <section id="dice-section">
+            <h2>Lancer le Dé</h2>
+            <div id="dice-result">?</div>
+            <button id="roll-button">Lancer le Dé !</button>
+        </section>
+
+        <hr>
+
+        <section id="video-section">
+            <h2>Accès aux Vidéos de Questions</h2>
+            <p>Entrez le code ou le numéro indiqué sur votre carte de question pour voir la vidéo associée.</p>
+            <input type="text" id="question-code" placeholder="Ex: Q5, A12, etc.">
+            <button id="lookup-button">Afficher la Vidéo</button>
+
+            <div id="video-display"></div>
+        </section>
+
+    </div>
+
+</body>
+</html>
