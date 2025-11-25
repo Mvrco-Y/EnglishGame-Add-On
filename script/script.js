@@ -7,36 +7,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- LOGIQUE DU DÉ NUMÉRIQUE ---
     rollButton.addEventListener('click', () => {
-        // Simule un lancer de dé à 6 faces (résultat entre 1 et 6)
-        const result = Math.floor(Math.random() * 6) + 1;
-        
-        // Affiche le résultat
-        diceResultElement.textContent = result;
-        
-        // Ajoute une petite animation (optionnel)
+        // Ajouter l'animation
         diceResultElement.classList.add('roll-animation');
+
+        // Calculer le résultat final après l'animation
         setTimeout(() => {
+            const result = Math.floor(Math.random() * 6) + 1;
+            diceResultElement.textContent = result;
             diceResultElement.classList.remove('roll-animation');
-        }, 500);
+        }, 800);
     });
 
     // --- LOGIQUE D'AFFICHAGE DES VIDÉOS ---
-    
-    // Définissez ici la correspondance entre votre code de question et l'ID de la vidéo YouTube.
-    // L'ID est la partie après "v=" dans l'URL (ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ -> ID est dQw4w9WgXcQ)
     const videoMap = {
         'Q1': 'VIDEO_ID_POUR_Q1',
         'Q2': 'VIDEO_ID_POUR_Q2',
-        'Q3': 'dQw4w9WgXcQ' // Exemple: Remplacez par vos IDs réels
-        // Ajoutez toutes vos questions/IDs ici
+        'Q3': 'dQw4w9WgXcQ' // Exemple
+        // Ajoutez vos questions et IDs réels
     };
 
     lookupButton.addEventListener('click', () => {
-        const code = questionCodeInput.value.trim().toUpperCase(); // Nettoie et met en majuscules
-
+        const code = questionCodeInput.value.trim().toUpperCase();
         if (videoMap[code]) {
             const videoId = videoMap[code];
-            // Crée le code d'intégration (iframe) pour la vidéo YouTube
             const embedHtml = `
                 <iframe 
                     width="100%" 
@@ -47,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     allowfullscreen>
                 </iframe>
             `;
-            
             videoDisplay.innerHTML = embedHtml;
         } else {
             videoDisplay.innerHTML = '<p style="color: red;">Code de question invalide ou vidéo non trouvée.</p>';

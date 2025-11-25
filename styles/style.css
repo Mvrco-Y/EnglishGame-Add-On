@@ -1,6 +1,7 @@
+/* ==== Style Global ==== */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #e0f7fa, #f3e5f5);
     color: #333;
     margin: 0;
     padding: 0;
@@ -9,73 +10,114 @@ body {
 
 .container {
     padding: 20px;
-    max-width: 600px;
+    max-width: 700px;
     margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
 header {
-    background-color: #007bff;
+    background-color: #7e57c2;
     color: white;
-    padding: 15px 0;
-    margin-bottom: 20px;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-radius: 0 0 20px 20px;
 }
 
-/* Style du Dé */
+h2 {
+    color: #5e35b1;
+    margin-bottom: 15px;
+}
+
+/* ==== Dé ==== */
 #dice-result {
     font-size: 80px;
     font-weight: bold;
-    color: #007bff;
-    border: 5px solid #007bff;
-    border-radius: 10px;
+    color: #673ab7;
+    border: 5px solid #673ab7;
+    border-radius: 20px;
     width: 120px;
     height: 120px;
     line-height: 120px;
     margin: 20px auto;
-    background-color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(145deg, #d1c4e9, #b39ddb);
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+    perspective: 600px;
+    transition: transform 0.8s ease-out;
 }
 
-/* Style des Boutons */
+/* Animation rotation 3D */
+@keyframes dice-roll {
+    0%   { transform: rotateX(0) rotateY(0); }
+    25%  { transform: rotateX(720deg) rotateY(360deg); }
+    50%  { transform: rotateX(1080deg) rotateY(720deg); }
+    75%  { transform: rotateX(1440deg) rotateY(1080deg); }
+    100% { transform: rotateX(1800deg) rotateY(1440deg); }
+}
+
+#dice-result.roll-animation {
+    animation: dice-roll 0.8s ease-out;
+}
+
+/* ==== Boutons ==== */
 button {
-    background-color: #28a745;
+    background-color: #7e57c2;
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 12px 25px;
     font-size: 18px;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.3s ease;
     margin: 10px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 button:hover {
-    background-color: #1e7e34;
+    background-color: #5e35b1;
+    transform: translateY(-2px);
 }
 
-/* Style des Inputs */
+/* ==== Inputs ==== */
 input[type="text"] {
     padding: 10px;
     margin: 10px 0;
     width: 80%;
     max-width: 300px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 2px solid #7e57c2;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
 }
 
+input[type="text"]:focus {
+    border-color: #5e35b1;
+    box-shadow: 0 0 8px rgba(94, 53, 177, 0.3);
+}
+
+/* ==== Vidéo ==== */
 #video-display {
     margin-top: 20px;
     padding: 10px;
-    border: 1px dashed #ccc;
-    background-color: #fff;
+    border-radius: 10px;
+    background-color: #f3e5f5;
     min-height: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+/* ==== QR Code ==== */
+#qr-code {
+    width: 150px;
+    margin-top: 10px;
+}
+
+/* ==== Séparateur ==== */
 hr {
     border: 0;
     height: 1px;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0));
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(94, 53, 177, 0.4), rgba(0, 0, 0, 0));
     margin: 40px 0;
 }
