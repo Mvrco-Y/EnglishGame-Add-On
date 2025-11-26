@@ -1,14 +1,14 @@
 /* ------- GLOBAL ------- */
 body {
     margin: 0;
-    padding: 0;
     font-family: "Poppins", sans-serif;
-    background: linear-gradient(135deg, #181818, #2a2a72, #009ffd);
-    background-size: 300% 300%;
-    animation: gradientMove 10s ease infinite;
+    background: linear-gradient(135deg, #d8a491, #a0c0df, #b9caa9, #575555);
+    background-size: 200% 200%; /* au lieu de 300% */
+    animation: gradientMove 12s ease-in-out infinite;
     color: white;
     text-align: center;
 }
+
 
 @keyframes gradientMove {
     0% { background-position: 0% 50%; }
@@ -18,34 +18,45 @@ body {
 
 header {
     padding: 20px;
-    font-size: 26px;
+    position: relative;
+    text-align: center;
+}
+
+header .title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 150px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
     font-weight: bold;
-    position: relative;
 }
 
-header h1{
-    display: block;
-    position: relative;
-    top: 100px;
-    width: 95%;
+.logo {
+    height: 70px;
 }
 
-.logo{
-    height: 6rem;
-}
 
-main{
-    position: relative;
-    top: 100px;
+
+main {
+    margin-top: 40px;
+    padding-bottom: 40px;
 }
 
 footer {
-    margin-top: 50px;
+    margin-top: 60px;
     padding: 20px;
     opacity: .7;
     position: relative;
-    top: 220px;
+    top: 90px;
+    font-weight: 700;
+    color: black;
 }
+
 
 /* ------- HELP ICON (point d'interrogation) ------- */
 .help-icon {
@@ -68,7 +79,7 @@ footer {
 .cta-link {
     margin-top: 25px;
     display: inline-block;
-    background: #ffd23f;
+    background-color: rgba(242, 209, 142, 0.6);
     color: black;
     padding: 15px 25px;
     border-radius: 30px;
@@ -141,18 +152,115 @@ footer {
 
 /* Résultat */
 .dice-result {
-    margin-top: 20px;
+    margin-top: 70px;
     font-size: 28px;
+    font-weight: 700;
 }
 
 /* Bouton */
 #roll-button {
-    margin-top: 20px;
+    margin-top: 5px;
     padding: 15px 40px;
-    background: #f4f4f4;
+    background-color: rgba(90, 111, 122, 0.6);
     border: none;
     border-radius: 12px;
     font-size: 20px;
     cursor: pointer;
 }
 
+/* ==================================== */
+/* ------- RESPONSIVE MOBILE FIXES (Ajustement des marges) ------- */
+/* ==================================== */
+@media (max-width: 600px) {
+    
+    /* --- HEADER & TITRE --- */
+    header {
+        padding: 10px; /* Rendre le header plus compact */
+    }
+
+    header .title {
+        gap: 5px;
+    }
+
+    header h1 {
+        font-size: 24px; 
+    }
+
+    .logo {
+        height: 40px; 
+    }
+    
+    .help-icon {
+        width: 28px;
+        height: 28px;
+        top: 10px;
+        right: 10px;
+    }
+
+    /* --- MAIN & ESPACEMENT --- */
+    main {
+        margin-top: 10px; /* Réduire la marge supérieure du main */
+        padding: 5px;
+    }
+    
+    footer {
+        /* Réduire encore la marge sur mobile pour coller en bas */
+        margin-top: 10px; 
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    /* --- DÉ (Cube) --- */
+    /* La taille 150px est correcte pour la compacité */
+    .dice-container {
+        width: 150px; 
+        height: 150px;
+        perspective: 600px;
+    }
+
+    .dice,
+    .face {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Positions 3D (75px) et Points (30px) sont conservées */
+    .front { transform: translateZ(75px); }
+    .back { transform: rotateY(180deg) translateZ(75px); }
+    .right { transform: rotateY(90deg) translateZ(75px); }
+    .left  { transform: rotateY(-90deg) translateZ(75px); }
+    .top   { transform: rotateX(90deg) translateZ(75px); }
+    .bottom{ transform: rotateX(-90deg) translateZ(75px); }
+
+    .dot {
+        width: 18px; 
+        height: 18px;
+    }
+    
+    .top-left { top: 30px; left: 30px; }
+    .top-right { top: 30px; right: 30px; }
+    .bottom-left { bottom: 30px; left: 30px; }
+    .bottom-right { bottom: 30px; right: 30px; }
+    .middle-left { top: 50%; left: 30px; transform: translateY(-50%); }
+    .middle-right { top: 50%; right: 30px; transform: translateY(-50%); }
+    
+    /* --- RÉSULTAT ET BOUTONS --- */
+    .dice-result {
+        margin-top: 50px;
+        font-size: 20px;
+        font-weight: 500; 
+        color: #69483db7;
+    }
+    
+    #roll-button {
+        margin-top: 10px; /* Réduire l'espace entre le résultat et le bouton */
+        padding: 12px 30px; 
+        background-color: rgba(90, 111, 122, 0.6);
+    }
+
+    .cta-link {
+        margin-top: 15px; /* Réduire l'espace entre le bouton de lancer et le lien CTA */
+        padding: 12px 16px;
+        background-color: rgba(230, 180, 79, 0.6);
+    }
+}
