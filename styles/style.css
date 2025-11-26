@@ -23,10 +23,28 @@ header {
     position: relative;
 }
 
+header h1{
+    display: block;
+    position: relative;
+    top: 100px;
+    width: 95%;
+}
+
+.logo{
+    height: 6rem;
+}
+
+main{
+    position: relative;
+    top: 100px;
+}
+
 footer {
     margin-top: 50px;
     padding: 20px;
     opacity: .7;
+    position: relative;
+    top: 220px;
 }
 
 /* ------- HELP ICON (point d'interrogation) ------- */
