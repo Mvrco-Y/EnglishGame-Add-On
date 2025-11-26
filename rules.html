@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="en"> <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game-Rules</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/rules.css"> 
 </head>
 
 <body>
@@ -14,23 +15,77 @@
 
 <main class="rules-page">
 
-    <h2>🎬 Explanation Video</h2>
+    <h2><i class="fas fa-video"></i> Explanation Video</h2>
     <div class="video-box">
         <iframe 
             src="https://www.youtube.com/embed/ID_DE_LA_VIDEO" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
             allowfullscreen>
         </iframe>
     </div>
 
-    <h2>📘 Game Rules</h2>
-    <div class="rules-box">
-        <p>1. Chaque joueur tire une question…</p>
-        <p>2. S’il répond bien, il lance le dé…</p>
-        <p>3. Le premier arrivé gagne !</p>
-        <!-- Ajoute tes règles ici -->
+    <h2 id="rules-title"><i class="fas fa-book-open"></i> Game Rules</h2>
+    <div class="rules-box"> 
+        
+        <details class="rule-section" open> <summary>
+                <h3><i class="fas fa-box"></i> Components</h3>
+            </summary>
+            <ul>
+                <li class="rule-item">A gameboard</li>
+                <li class="rule-item">10 Player Tokens</li>
+                <li class="rule-item">100 Trivia cards with questions, answers, and facts.</li>
+                <li class="rule-item">30 Chance cards</li>
+                <li class="rule-item">1 Die</li>
+                <li class="rule-item">1 Rulebook</li>
+            </ul>
+        </details>
+
+        <details class="rule-section">
+            <summary>
+                <h3><i class="fas fa-users"></i> The Rules (Basics)</h3>
+            </summary>
+            <ul>
+                <li class="rule-item">Number of players: <b>2-6</b> players</li>
+                <li class="rule-item">Game time: <b>30-60</b> minutes</li>
+            </ul>
+        </details>
+        
+        <details class="rule-section">
+            <summary>
+                <h3><i class="fas fa-question-circle"></i> Different squares on the board</h3>
+            </summary>
+            <p class="rule-item">There are blue, red, and green squares. They determine the category of the question you will be asked.</p>
+            <p class="rule-item">There is a **“?”** on several colored squares, which indicates you must first pick a **“Chance”** card along with your question. This Chance card can be helpful, or not. You must proceed with the card’s effect no matter good or bad. When a chance card makes you move squares, you must first move squares then pick a question of the color of the square you landed on.</p>
+        </details>
+
+        <details class="rule-section">
+            <summary>
+                <h3><i class="fas fa-dice"></i> Turn Order & Starting Player</h3>
+            </summary>
+            <p class="rule-item">To determine who goes first, all players roll the die. The player with the highest result becomes the **starting player**. Play then proceeds clockwise.</p>
+            <p class="rule-item"><b>Starting Position:</b> All players start on the same square. Like all others, this square has a color which determines the category of the question they will be asked to answer.</p>
+        </details>
+        
+        <details class="rule-section">
+            <summary>
+                <h3><i class="fas fa-forward"></i> Taking a turn</h3>
+            </summary>
+            <p class="rule-item">Answer the question matching the color of the square your pawn occupies. Another player reads the question.</p>
+            <p class="rule-item">If you answer correctly, **roll the die** and move your pawn forward the number indicated on the die. Your turn then ends.</p>
+            <p class="rule-item">If you answer incorrectly, you do not roll the die and you do not get to move this turn. Your turn then ends.</p>
+            <p class="rule-item">At the start of your next turn, you will answer a question of the color of the square your pawn occupies.</p>
+        </details>
+
+        <details class="rule-section">
+            <summary>
+                <h3><i class="fas fa-trophy"></i> How to win the game</h3>
+            </summary>
+            <p class="rule-item">The first player to advance their pawn **past the finish line** wins the game.</p>
+        </details>
+        
     </div>
 
-    <a href="index.html" class="cta-link">🎲 Retour au dé</a>
+    <a href="index.html" class="cta-link"><i class="fas fa-arrow-left"></i> Back to the Die</a>
 
 </main>
 
