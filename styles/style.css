@@ -2,7 +2,7 @@
 body {
     margin: 0;
     font-family: "Poppins", sans-serif;
-    background: linear-gradient(135deg, #d8a491, #a0c0df, #b9caa9, #575555);
+    background: linear-gradient(135deg, #d8a491, #a0c0df , #b9caa9, #575555);
     background-size: 200% 200%; /* au lieu de 300% */
     animation: gradientMove 12s ease-in-out infinite;
     color: white;
@@ -79,7 +79,8 @@ footer {
 .cta-link {
     margin-top: 25px;
     display: inline-block;
-    background-color: rgba(242, 209, 142, 0.6);
+    background: #EEAECA;
+    background: radial-gradient(circle, rgb(240, 122, 122) 0%, rgb(238, 154, 154) 100%);
     color: black;
     padding: 15px 25px;
     border-radius: 30px;
@@ -153,18 +154,20 @@ footer {
 /* Résultat */
 .dice-result {
     margin-top: 70px;
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
+    color: #575555;
 }
 
 /* Bouton */
 #roll-button {
     margin-top: 5px;
     padding: 15px 40px;
-    background-color: rgba(90, 111, 122, 0.6);
+    background-color: rgb(239, 239, 239);
     border: none;
+    font-weight: 600;
     border-radius: 12px;
-    font-size: 20px;
+    font-size: 16px;
     cursor: pointer;
 }
 
@@ -249,18 +252,19 @@ footer {
         margin-top: 50px;
         font-size: 20px;
         font-weight: 500; 
-        color: #69483db7;
+        color: #575555;
     }
     
     #roll-button {
         margin-top: 10px; /* Réduire l'espace entre le résultat et le bouton */
         padding: 12px 30px; 
-        background-color: rgba(90, 111, 122, 0.6);
+        background-color: rgb(239, 239, 239);
     }
 
     .cta-link {
         margin-top: 15px; /* Réduire l'espace entre le bouton de lancer et le lien CTA */
         padding: 12px 16px;
-        background-color: rgba(230, 180, 79, 0.6);
+        background: #EEAECA;
+        background: radial-gradient(circle, rgb(240, 122, 122) 0%, rgb(238, 154, 154) 100%);
     }
 }

@@ -1,95 +1,98 @@
 <!DOCTYPE html>
-<html lang="en"> <head>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game-Rules</title>
+    <title>Game Rules</title>
+
+    <!-- Ton background + style global -->
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/rules.css"> 
+
+    <!-- Nouveau style modernisé pour la page rules -->
+    <link rel="stylesheet" href="styles/rules.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h1>Game Rules</h1>
+<header class="rules-header">
+    <h1><i class="fas fa-book-open"></i> Game Rules</h1>
 </header>
 
-<main class="rules-page">
+<main class="rules-container">
 
-    <h2><i class="fas fa-video"></i> Explanation Video</h2>
-    <div class="video-box">
-        <iframe 
-            src="https://www.youtube.com/embed/ID_DE_LA_VIDEO" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-        </iframe>
-    </div>
+    <!-- VIDEO -->
+    <section class="video-section">
+        <h2><i class="fas fa-video"></i> Explanation Video</h2>
 
-    <h2 id="rules-title"><i class="fas fa-book-open"></i> Game Rules</h2>
-    <div class="rules-box"> 
-        
-        <details class="rule-section" open> <summary>
-                <h3><i class="fas fa-box"></i> Components</h3>
-            </summary>
+        <div class="video-box">
+            <iframe
+                src="https://www.youtube.com/embed/ID_DE_LA_VIDEO"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="rules-section">
+        <h2><i class="fas fa-list"></i> How to Play</h2>
+
+        <details class="rule-block" open>
+            <summary><i class="fas fa-box"></i> Components</summary>
             <ul>
-                <li class="rule-item">A gameboard</li>
-                <li class="rule-item">10 Player Tokens</li>
-                <li class="rule-item">100 Trivia cards with questions, answers, and facts.</li>
-                <li class="rule-item">30 Chance cards</li>
-                <li class="rule-item">1 Die</li>
-                <li class="rule-item">1 Rulebook</li>
+                <li>A gameboard</li>
+                <li>10 Player Tokens</li>
+                <li>100 Trivia cards</li>
+                <li>30 Chance cards</li>
+                <li>1 Die</li>
+                <li>1 Rulebook</li>
             </ul>
         </details>
 
-        <details class="rule-section">
-            <summary>
-                <h3><i class="fas fa-users"></i> The Rules (Basics)</h3>
-            </summary>
+        <details class="rule-block">
+            <summary><i class="fas fa-users"></i> Basics</summary>
             <ul>
-                <li class="rule-item">Number of players: <b>2-6</b> players</li>
-                <li class="rule-item">Game time: <b>30-60</b> minutes</li>
+                <li>Players: <b>2–6</b></li>
+                <li>Duration: <b>30–60 minutes</b></li>
             </ul>
         </details>
-        
-        <details class="rule-section">
-            <summary>
-                <h3><i class="fas fa-question-circle"></i> Different squares on the board</h3>
-            </summary>
-            <p class="rule-item">There are blue, red, and green squares. They determine the category of the question you will be asked.</p>
-            <p class="rule-item">There is a **“?”** on several colored squares, which indicates you must first pick a **“Chance”** card along with your question. This Chance card can be helpful, or not. You must proceed with the card’s effect no matter good or bad. When a chance card makes you move squares, you must first move squares then pick a question of the color of the square you landed on.</p>
+
+        <details class="rule-block">
+            <summary><i class="fas fa-question-circle"></i> Colored Squares</summary>
+            <p>
+                The color of the square tells you the category of your question.
+                The “?” symbol means you also draw a Chance card.
+            </p>
         </details>
 
-        <details class="rule-section">
-            <summary>
-                <h3><i class="fas fa-dice"></i> Turn Order & Starting Player</h3>
-            </summary>
-            <p class="rule-item">To determine who goes first, all players roll the die. The player with the highest result becomes the **starting player**. Play then proceeds clockwise.</p>
-            <p class="rule-item"><b>Starting Position:</b> All players start on the same square. Like all others, this square has a color which determines the category of the question they will be asked to answer.</p>
-        </details>
-        
-        <details class="rule-section">
-            <summary>
-                <h3><i class="fas fa-forward"></i> Taking a turn</h3>
-            </summary>
-            <p class="rule-item">Answer the question matching the color of the square your pawn occupies. Another player reads the question.</p>
-            <p class="rule-item">If you answer correctly, **roll the die** and move your pawn forward the number indicated on the die. Your turn then ends.</p>
-            <p class="rule-item">If you answer incorrectly, you do not roll the die and you do not get to move this turn. Your turn then ends.</p>
-            <p class="rule-item">At the start of your next turn, you will answer a question of the color of the square your pawn occupies.</p>
+        <details class="rule-block">
+            <summary><i class="fas fa-dice"></i> Turn Order</summary>
+            <p>Each player rolls the die; the highest starts.</p>
+            <p>All players begin on the same colored square.</p>
         </details>
 
-        <details class="rule-section">
-            <summary>
-                <h3><i class="fas fa-trophy"></i> How to win the game</h3>
-            </summary>
-            <p class="rule-item">The first player to advance their pawn **past the finish line** wins the game.</p>
+        <details class="rule-block">
+            <summary><i class="fas fa-forward"></i> Taking a Turn</summary>
+            <p>Answer the question matching your square.</p>
+            <p>If correct → roll the die and move.</p>
+            <p>If wrong → your turn ends.</p>
         </details>
-        
-    </div>
 
-    <a href="index.html" class="cta-link"><i class="fas fa-arrow-left"></i> Back to the Die</a>
+        <details class="rule-block">
+            <summary><i class="fas fa-trophy"></i> Winning</summary>
+            <p>The first player to cross the finish line wins.</p>
+        </details>
+
+    </section>
+
+    <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to the Die
+    </a>
 
 </main>
 
-<footer>
+<footer class="rules-footer">
     © 2025 – English Game - Team 1
 </footer>
 

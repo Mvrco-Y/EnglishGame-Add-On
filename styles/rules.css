@@ -1,170 +1,212 @@
-/* --- STRUCTURE VIDÉO (RECTANGLE SIMPLE) --- */
+/* ---------- COULEURS GLOBALES (Simulation de style.css sombre) ---------- */
+/* NOTE: Si le background de votre body (dans style.css) n'est pas sombre,
+   le résultat ne sera pas optimal. J'assume ici un fond gris/noir. */
 
+.rules-header {
+    text-align: left; /* Alignement à gauche du titre principal */
+    padding: 30px 20px;
+    color: #f0f0f0; /* Texte clair */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rules-header h1 {
+    font-size: 2rem;
+    color: #fff;
+    /* Effet d'illumination sur le titre principal */
+    text-shadow: 0 0 5px rgba(120, 200, 255, 0.5); 
+}
+
+.rules-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ---------- TITLES ---------- */
+.rules-container h2 {
+    margin-top: 40px;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #9bd7ff; /* Bleu vif */
+    /* Illumination douce pour les sous-titres */
+    text-shadow: 0 0 5px rgba(155, 215, 255, 0.7); 
+}
+.rules-container h2 i {
+    margin-right: 10px;
+}
+
+
+/* ---------- VIDEO (Gardé sombre pour le contraste) ---------- */
 .video-box {
-    width: 90%; 
-    max-width: 650px; 
     margin: 20px auto;
-    border-radius: 12px;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
-    background: black; 
+    width: 100%;
+    max-width: 700px;
 }
 
 .video-box iframe {
     width: 100%;
-    height: 360px; /* Hauteur rectangulaire classique */
+    aspect-ratio: 16/9;
     border: none;
     border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), 0 0 10px rgba(74, 144, 226, 0.2);
 }
 
-/* --- STYLE DES RÈGLES (NOUVELLES COULEURS ET TYPOGRAPHIE) --- */
-
-.rules-page h2 {
-    color: white; 
-    font-size: 2em;
-    margin-top: 40px;
-}
-.rules-page h2 i {
-    margin-right: 10px;
-    color: #ffd23f; /* Icônes en jaune/or */
-}
-
-
-.rules-box {
-    max-width: 800px;
-    width: 90%;
-    margin: 30px auto;
-    padding: 0; /* Padding retiré ici, mis sur les sections pour l'accordéon */
-    background: transparent; /* Pas de fond sur le conteneur principal */
-    text-align: left;
-    box-shadow: none;
-}
-
-/* --- STYLE INTERACTIF DES SECTIONS (ACCORDÉON) --- */
-
-.rule-section {
-    margin-bottom: 10px;
-    border-radius: 10px;
+/* ---------- RULES CONTENT (Dark Neon/Soft Glow) ---------- */
+.rule-block {
+    /* Fond sombre ou très sombre */
+    background: rgba(30, 30, 30, 0.8); 
+    border-radius: 12px;
+    padding: 0; /* On retire le padding du bloc pour le mettre dans summary/content */
+    margin-top: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    /* Ligne néon à gauche */
+    border-left: 4px solid #4a90e2; 
     overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    /* Animation d'entrée pour la section elle-même */
-    opacity: 0; 
-    transform: translateY(20px);
-    animation: fadeInSlideUp 0.6s ease-out forwards;
+    transition: all 0.3s ease;
 }
 
-/* Animation séquentielle pour les sections (remplace l'ancienne animation) */
-.rules-box details:nth-child(1) { animation-delay: 0.1s; } 
-.rules-box details:nth-child(2) { animation-delay: 0.3s; } 
-.rules-box details:nth-child(3) { animation-delay: 0.5s; } 
-.rules-box details:nth-child(4) { animation-delay: 0.7s; } 
-.rules-box details:nth-child(5) { animation-delay: 0.9s; } 
-.rules-box details:nth-child(6) { animation-delay: 1.1s; } 
+/* Effet au survol du bloc */
+.rule-block:hover {
+    box-shadow: 0 0 20px rgba(74, 144, 226, 0.4);
+    transform: translateY(-2px);
+}
 
-
-/* Style du TITRE (Summary) qui est toujours visible et cliquable */
-summary {
-    background: rgba(255, 255, 255, 0.95); /* Fond blanc lumineux */
-    color: #444; 
-    padding: 15px 20px;
+/* --- SUMMARY : Alignement à gauche + Style lumineux --- */
+.rule-block summary {
+    display: flex; /* Permet l'alignement horizontal */
+    align-items: center;
+    padding: 15px 20px; /* Padding interne */
+    font-size: 1.2rem;
     cursor: pointer;
-    font-weight: 700;
-    outline: none;
-    list-style: none; /* Cache le marqueur par défaut de details/summary */
-    position: relative;
+    font-weight: 600;
+    color: #e0f0ff; /* Texte blanc/bleu clair */
+    background: rgba(40, 40, 40, 0.9);
+    list-style: none; /* Retirer la liste par défaut */
     transition: background 0.3s;
 }
 
-/* Rétablissement du style de la flèche personnalisée */
-summary::before {
-    content: '\25B6'; /* Triangle vers la droite */
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: transform 0.3s;
-    color: #cc9900;
+/* Au survol du titre */
+.rule-block summary:hover {
+    background: rgba(50, 50, 50, 0.9);
 }
 
-/* Quand la section est ouverte, faire pivoter la flèche */
-.rule-section[open] > summary::before {
-    transform: translateY(-50%) rotate(90deg); /* Triangle vers le bas */
+/* Icônes dans le summary */
+.rule-block summary i {
+    font-size: 1.1em;
+    color: #6aafff; /* Couleur néon bleu clair */
+    margin-right: 15px; /* Espace après l'icône */
+    /* Effet lumineux sur l'icône */
+    text-shadow: 0 0 8px rgba(106, 175, 255, 0.7); 
 }
 
+/* Style de la flèche d'ouverture/fermeture */
+.rule-block summary::marker {
+    content: none; /* Cache les marqueurs par défaut */
+}
+.rule-block summary::before {
+    content: "\f054"; /* Flèche droite */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 0.9em;
+    color: #4a90e2;
+    margin-right: 15px;
+    transition: transform 0.2s, color 0.2s;
+}
 
-/* Style du CONTENU (règles détaillées) */
-.rule-section > ul,
-.rule-section > p {
-    background: rgba(240, 240, 240, 0.9); /* Fond légèrement plus gris pour le contenu */
-    padding: 15px 20px 15px 30px; 
+.rule-block[open] summary::before {
+    transform: rotate(90deg); /* Flèche vers le bas quand ouvert */
+    color: #9bd7ff;
+}
+
+/* --- Contenu ouvert --- */
+.rule-block p,
+.rule-block ul {
     margin: 0;
-    color: #333;
+    padding: 15px 20px 15px 20px; /* Padding pour le contenu */
+    color: #d0d0d0; /* Texte gris clair lisible */
+    line-height: 1.7;
+    background: rgba(30, 30, 30, 0.8);
 }
 
-.rule-section h3 {
-    display: inline; /* Pour que le h3 ne prenne pas toute la ligne */
-    color: #cc9900; 
-    font-size: 1.2em; /* Réduit la taille pour un titre de section */
-    border-bottom: none;
-    padding-bottom: 0;
-    margin: 0 0 0 15px; /* Décalage après la flèche */
+.rule-block ul {
+    list-style-type: none; /* Retirer les bullets par défaut */
+    padding-left: 45px; /* Indentation pour l'espace des listes */
 }
 
-/* Styles pour les balises <b>/<em> à l'intérieur du contenu */
-.rule-section b, .rule-section em {
-    color: #a0c0df; /* Bleu/gris du dégradé pour la mise en évidence */
-    font-weight: 800;
+.rule-block li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 15px;
 }
 
-/* --- ANIMATION D'ENTRÉE DES SECTIONS --- */
-@keyframes fadeInSlideUp {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Petite bullet illuminée */
+.rule-block li::before {
+    content: "\f111"; /* Cercle rempli */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    font-size: 0.5em;
+    color: #ffaa00; /* Jaune/orange néon */
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.6);
 }
 
+/* Texte en gras mis en évidence */
+.rule-block b {
+    color: #ffaa00; /* Couleur néon pour les chiffres importants */
+    font-weight: 700;
+    text-shadow: 0 0 4px rgba(255, 170, 0, 0.5);
+}
 
-/* --- RESPONSIVE MOBILE FIXES --- */
+/* ---------- BACK BUTTON (Adapté au thème sombre/néon) ---------- */
+.back-link {
+    display: block;
+    text-align: center;
+    margin: 40px auto;
+    background: #4a90e2; /* Couleur néon de base */
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    width: fit-content;
+    transition: 0.3s;
+    font-weight: bold;
+    /* Effet lumineux sur le bouton */
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.5); 
+}
 
+.back-link:hover {
+    background: #2f6ebb;
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.8); 
+}
+
+/* ---------- FOOTER (Adapté) ---------- */
+.rules-footer {
+    text-align: center;
+    padding: 30px 0;
+    font-size: 0.9rem;
+    color: #777;
+    opacity: 0.7;
+}
+
+/* ---------- MOBILE ---------- */
 @media (max-width: 600px) {
-    
-    /* --- TAILLE DE LA VIDÉO SUR MOBILE --- */
-    .video-box {
-        margin: 15px auto;
-        width: 100%; 
-        max-width: 100%; 
-    }
-    
-    .video-box iframe {
-        height: 200px; 
-    }
-    
-    /* --- RÈGLES SUR MOBILE --- */
-    
-    .rules-page h2 {
-        font-size: 1.6em;
-        margin-top: 30px;
-    }
-    
-    .rule-section {
-        margin-bottom: 8px; /* Moins d'espace entre les accordéons */
+    .rules-container {
+        padding: 15px;
     }
 
-    summary {
+    .rule-block summary {
         padding: 12px 15px;
+        font-size: 1.1rem;
     }
-    
-    .rule-section h3 {
-        font-size: 1.1em;
+
+    .rule-block p,
+    .rule-block ul {
+        padding: 12px 15px 12px 15px;
+        font-size: 0.95rem;
     }
-    
-    .rule-section > ul,
-    .rule-section > p {
-        padding: 10px 15px 10px 25px; /* Ajuster le padding pour le mobile */
-        font-size: 1em;
+
+    .rule-block ul {
+        padding-left: 40px;
     }
 }
