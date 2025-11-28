@@ -11,9 +11,9 @@
 
 .rules-header h1 {
     font-size: 2rem;
-    color: #fff;
+    color: #323e4c;
     /* Effet d'illumination sur le titre principal */
-    text-shadow: 0 0 5px rgba(120, 200, 255, 0.5); 
+    text-shadow: 0 0 4px rgba(102, 112, 118, 0.5); 
 }
 
 .rules-container {
@@ -27,7 +27,7 @@
     margin-top: 40px;
     font-size: 1.8rem;
     text-align: center;
-    color: #9bd7ff; /* Bleu vif */
+    color: #353a3e; /* Bleu vif */
     /* Illumination douce pour les sous-titres */
     text-shadow: 0 0 5px rgba(155, 215, 255, 0.7); 
 }
@@ -60,14 +60,14 @@
     margin-top: 18px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     /* Ligne néon à gauche */
-    border-left: 4px solid #4a90e2; 
+    border-left: 4px solid #43698c; 
     overflow: hidden;
     transition: all 0.3s ease;
 }
 
 /* Effet au survol du bloc */
 .rule-block:hover {
-    box-shadow: 0 0 20px rgba(74, 144, 226, 0.4);
+    box-shadow: 0 0 20px rgba(241, 176, 143, 0.4);
     transform: translateY(-2px);
 }
 
@@ -79,24 +79,25 @@
     font-size: 1.2rem;
     cursor: pointer;
     font-weight: 600;
-    color: #e0f0ff; /* Texte blanc/bleu clair */
-    background: rgba(40, 40, 40, 0.9);
+    color: #e6e1de; /* Texte blanc/bleu clair */
+    background: rgba(65, 69, 72, 0.9);
     list-style: none; /* Retirer la liste par défaut */
     transition: background 0.3s;
 }
 
 /* Au survol du titre */
 .rule-block summary:hover {
-    background: rgba(50, 50, 50, 0.9);
+    background: rgba(51, 57, 65, 0.9);
+    text-shadow: 0 0 20px rgba(240, 255, 213, 0.7);
 }
 
 /* Icônes dans le summary */
 .rule-block summary i {
     font-size: 1.1em;
-    color: #6aafff; /* Couleur néon bleu clair */
+    color: #0d3151; /* Couleur néon bleu clair */
     margin-right: 15px; /* Espace après l'icône */
     /* Effet lumineux sur l'icône */
-    text-shadow: 0 0 8px rgba(106, 175, 255, 0.7); 
+    text-shadow: 0 0 8px rgba(225, 232, 236, 0.7); 
 }
 
 /* Style de la flèche d'ouverture/fermeture */
@@ -108,14 +109,14 @@
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     font-size: 0.9em;
-    color: #4a90e2;
+    color: #dae0d9da;
     margin-right: 15px;
     transition: transform 0.2s, color 0.2s;
 }
 
 .rule-block[open] summary::before {
     transform: rotate(90deg); /* Flèche vers le bas quand ouvert */
-    color: #9bd7ff;
+    color: #e0c2af76;
 }
 
 /* --- Contenu ouvert --- */
@@ -125,7 +126,10 @@
     padding: 15px 20px 15px 20px; /* Padding pour le contenu */
     color: #d0d0d0; /* Texte gris clair lisible */
     line-height: 1.7;
-    background: rgba(30, 30, 30, 0.8);
+    background: rgba(123, 136, 134, 0.274);  /*#d8a491, #a0c0df , #b9caa9, #575555 */
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(240, 255, 213, 0.7);
+    font-size: 1.1rem;
 }
 
 .rule-block ul {
@@ -143,20 +147,20 @@
 .rule-block li::before {
     content: "\f111"; /* Cercle rempli */
     font-family: "Font Awesome 5 Free";
-    font-weight: 900;
+    font-weight: 600;
     position: absolute;
     left: 0;
     top: 0.4em;
-    font-size: 0.5em;
-    color: #ffaa00; /* Jaune/orange néon */
-    text-shadow: 0 0 5px rgba(255, 170, 0, 0.6);
+    font-size: 0.4em;
+    color: #9f9d9a; /* Jaune/orange néon */
+    text-shadow: 0 0 5px rgba(227, 234, 238, 0.6);
 }
 
 /* Texte en gras mis en évidence */
 .rule-block b {
-    color: #ffaa00; /* Couleur néon pour les chiffres importants */
-    font-weight: 700;
-    text-shadow: 0 0 4px rgba(255, 170, 0, 0.5);
+    color: #9eae77; /* Couleur néon pour les chiffres importants */
+    font-weight: 600;
+    text-shadow: 0 0 4px rgba(239, 242, 237, 0.5);
 }
 
 /* ---------- BACK BUTTON (Adapté au thème sombre/néon) ---------- */
@@ -164,20 +168,22 @@
     display: block;
     text-align: center;
     margin: 40px auto;
-    background: #4a90e2; /* Couleur néon de base */
+    background: #e67e72; /* Couleur néon de base */
     color: #fff;
     padding: 12px 25px;
     border-radius: 25px;
     width: fit-content;
     transition: 0.3s;
     font-weight: bold;
+    text-decoration: none;
     /* Effet lumineux sur le bouton */
     box-shadow: 0 0 10px rgba(74, 144, 226, 0.5); 
 }
 
 .back-link:hover {
-    background: #2f6ebb;
-    box-shadow: 0 0 15px rgba(74, 144, 226, 0.8); 
+    background: #c2d497;
+    box-shadow: 0 0 15px rgba(219, 221, 224, 0.8); 
+    
 }
 
 /* ---------- FOOTER (Adapté) ---------- */
@@ -203,7 +209,7 @@
     .rule-block p,
     .rule-block ul {
         padding: 12px 15px 12px 15px;
-        font-size: 0.95rem;
+        font-size: 0.8rem;
     }
 
     .rule-block ul {
